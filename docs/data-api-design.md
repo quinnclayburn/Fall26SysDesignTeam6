@@ -2,7 +2,7 @@
 
 > **When:** Week 3 (Sections 0–2), Week 4 (Sections 3–4) · **Owner:** Architecture Lead (in a team of 4, the Data & API owner) · **Done when:** every item in the SVC Self-Check at the end is true.
 
-> **Version:** 1.0
+> **Version:** 1.1
 > **Approved on:** Pending team approval
 >
 > **Architecture Lead:** Mustafa Almajmaie
@@ -22,6 +22,8 @@ This document turns the Spec's nouns into data and its user actions into endpoin
 **Database:** PostgreSQL (proposed relational database for future implementation, as documented in ADR-00 of `plan.md`).
 
 **Build option:** Simulated backend using browser localStorage. The proposed design uses the same entities and field names intended for the relational database.
+
+**Proposed localStorage naming convention (pending Q1 approval):** The FieldWorks prototype will use `fieldworks:v1:dataset` as its browser localStorage key. This key will hold one JSON dataset containing the Asset, ChecklistItem, Inspection, InspectionResult, and Deficiency collections. All stored records must use the entity field names defined in Section 1. The team must confirm this convention before final approval.
 
 **We store:** Registered vehicle and equipment assets, preventive maintenance inspection records, checklist items and results, reported deficiencies, severity classifications, resolution notes, timestamps, and readiness-related information. The simulated prototype would retain records in the same browser between visits, provided localStorage is not cleared. Readiness status would be calculated from inspection and deficiency records rather than stored separately.
 
