@@ -25,10 +25,10 @@ FieldWorks is a proposed web-based maintenance management system that will allow
 
 | ADR | Decision | Req IDs | Alternatives considered | Why this one |
 |---|---|---|---|---|
-| ADR-00 | Tech stack — Frontend: Vue, no build (starter skill: collection-template); Backend: Simulated; Database: PostgreSQL (proposed real database), with browser localStorage for prototype persistence; Hosting: GitHub Pages (repo root). | R1–R18, R26–R28 | React instead of Vue; a real backend instead of a simulated backend; MySQL instead of PostgreSQL; server-hosted application instead of GitHub Pages. | Vue follows the course's default frontend approach, while a simulated backend and GitHub Pages avoid the need for server infrastructure during the prototype. PostgreSQL provides a relational design for assets, inspections, and deficiencies. localStorage allows browser-based simulation but does not provide secure shared storage or database transactions. |
+| ADR-00 | Tech stack — Frontend: Vue, no build (starter skill: collection-template); Backend: Simulated; Database: PostgreSQL (proposed real database), with browser localStorage for prototype persistence; Hosting: GitHub Pages (repo root). | R1–R18, R26–R28 | React instead of Vue; a real backend instead of a simulated backend; MySQL instead of PostgreSQL; server-hosted application instead of GitHub Pages. | Vue follows the course's default frontend approach, while a simulated backend and GitHub Pages avoid the need for server infrastructure during the prototype. PostgreSQL provides a relational design for assets, inspections, and deficiencies. localStorage allows browser-based simulation but does not provide secure shared storage or database transactions.
 
+**Proposed localStorage convention (pending Q1 approval):** The simulated FieldWorks backend will use `fieldworks:v1:dataset` as its browser localStorage key. The key will contain one JSON dataset with Asset, ChecklistItem, Inspection, InspectionResult, and Deficiency collections, following the field definitions in `data-api-design.md` Section 1. This convention remains subject to team approval under Q1.
 ## 3. Screens & Build Order
-
 *Every screen a user sees, plus any non-screen part (such as the data layer), in the order you'll build them — anything you leave out, the agent will invent. Carry over what worked in the Week 3 prototype test. P1 first, one scenario end to end before the next: first the one that shows your data (usually browsing), then the riskiest.*
 
 | # | Screen or part | Route | Shows / does | Req IDs | Priority |
