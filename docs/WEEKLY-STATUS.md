@@ -24,7 +24,7 @@ This is the one file the instructor checks each week. Each entry should be brief
 - **Open questions:** Confirm the proposed Q1–Q4 and Q6 dispositions; complete Q5 participant research and E4 prototype test; obtain Q7 team approval.
 - **AI use:** Quinn used VS Code Copilot to compare the Week 7 status with the example and guide and to help draft and revise the entry. Quinn reviewed and directed the revisions.
 - **Change request:** None recorded; the v1.2 draft proposes clarifications without claiming an approved scope change.
-- **Instructor response:** ___
+- **Instructor response:** *jLyst: Approved*
 
 ---
 
