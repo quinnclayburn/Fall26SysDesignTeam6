@@ -12,18 +12,19 @@ This is the one file the instructor checks each week. Each entry should be brief
 
 
 
-## Week 7 — December 2, 2026
+## Week 7 — December 6, 2026
 
 - **Done:**
-  - William Byers (Product Owner): Prepared the Specification v1.2 Week 7 review draft on December 2, proposing dispositions for Q1–Q4 and Q6 and aligning acceptance tests with the Week 6 gap log. This is not evidence of final team approval or completed user research.
-  - Mustafa Almajmaie (Architecture Lead): Proposed the `fieldworks:v1:dataset` localStorage convention in Plan ADR-00 and Data & API Design §0; Q1 approval remains pending.
+  - William Byers (Product Owner): The team approved the Specification's Q1–Q4 and Q6 decisions on December 2. On December 3, the team approved Q7's current P1 journey, scope, assumptions and acceptance criteria without scope expansion; Specification v1.6 records these decisions and the aligned document approvals. Q5 research evidence remains unrecorded.
+  - Mustafa Almajmaie (Architecture Lead): Updated Plan v1.1 and Data & API Design v1.2 to align with the approved P1 decisions; the team approved both revisions on December 3.
+  - Quinn Clayburn (Delivery Lead): Updated Tasks v7 to align with the Week 6 gap responses; the team approved it on December 3. On December 6, an AI browser rerun confirmed the key P1 journeys and Tasks v8 records rerun evidence.
 - **Next:**
-  - William, Mustafa, and Quinn: Confirm the proposed decisions and reconcile the Specification header's 12/2 approval date with its review status stating team approval is pending. Version and obtain dated approvals for every changed document.
-  - Quinn: Align Tasks with the Week 7 gap responses, including T4 ordering and T8/T14/T15 checks and dependencies. Quinn will run P1 tomorrow, December 3, starting from T0 in a new session with a clean `validation/` folder after document approvals; mark each of the 11 gaps Yes or No and log any new gaps.
-- **Blockers:** Q1–Q4 and Q6 remain proposed pending team confirmation; Q5 research and Q7 final approval remain open. No Week 7 rerun results are recorded, so P1 acceptance and gap fixes are not yet verified.
-- **Open questions:** Confirm the proposed Q1–Q4 and Q6 dispositions; complete Q5 participant research and E4 prototype test; obtain Q7 team approval.
+  - Quinn and team: Perform the remaining person-check of the rerun, or repeat it from T0 in a clean `validation/` session if formal fresh-context evidence is required.
+  - William and Quinn: Complete Q5 research by recruiting at least three external participants, recording E1–E3, running/documenting E4, and updating the Specification's evidence table. Do not treat the T18 validation exercise as a substitute.
+- **Blockers:** The browser rerun is supporting evidence, not final team acceptance. Q5 research evidence remains unrecorded, and a fresh from-T0 agent rerun was not started in this session.
+- **Open questions:** Q1–Q4, Q6, and Q7 are resolved by team approval; Q5 research evidence remains open.
 - **AI use:** Quinn used VS Code Copilot to compare the Week 7 status with the example and guide and to help draft and revise the entry. Quinn reviewed and directed the revisions.
-- **Change request:** None recorded; the v1.2 draft proposes clarifications without claiming an approved scope change.
+- **Change request:** None. Q7 approval confirms the current P1 scope without expansion.
 - **Instructor response:** ___
 
 ---

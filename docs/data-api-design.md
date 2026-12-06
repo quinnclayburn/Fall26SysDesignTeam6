@@ -2,8 +2,9 @@
 
 > **When:** Week 3 (Sections 0–2), Week 4 (Sections 3–4) · **Owner:** Architecture Lead (in a team of 4, the Data & API owner) · **Done when:** every item in the SVC Self-Check at the end is true.
 
-> **Version:** 1.1
-> **Approved on:** Pending team approval
+> **Version:** 1.2 — Week 7 Architecture Alignment · **Updated:** December 3, 2026
+> **Approved on:** December 3, 2026 — team approval of this revision
+> **Decision basis:** Specification v1.4 records team approval of Q1–Q4 and Q6 on December 2, 2026, and Q7 on December 3, 2026, with no scope expansion
 >
 > **Architecture Lead:** Mustafa Almajmaie
 >
@@ -21,15 +22,17 @@ This document turns the Spec's nouns into data and its user actions into endpoin
 
 **Database:** PostgreSQL (proposed relational database for future implementation, as documented in ADR-00 of `plan.md`).
 
-**Build option:** Simulated backend using browser localStorage. The proposed design uses the same entities and field names intended for the relational database.
+**Build option:** The P1 prototype uses a simulated backend with browser localStorage. It uses the same entities and field names intended for the future relational database.
 
-**Proposed localStorage naming convention (pending Q1 approval):** The FieldWorks prototype will use `fieldworks:v1:dataset` as its browser localStorage key. This key will hold one JSON dataset containing the Asset, ChecklistItem, Inspection, InspectionResult, and Deficiency collections. All stored records must use the entity field names defined in Section 1. The team must confirm this convention before final approval.
+**Team-approved localStorage convention (Q1; approved December 2, 2026):** The FieldWorks prototype uses `fieldworks:v1:dataset` as its browser localStorage key. It holds one JSON dataset containing the Asset, ChecklistItem, Inspection, InspectionResult, and Deficiency collections. All stored records use the entity field names defined in Section 1. Validate the complete candidate dataset before one write. If a save fails, retain the draft and last committed dataset; retry an inspection using the same stable Inspection ID. Data normally remains in the same browser between visits unless storage is cleared or unavailable.
 
-**We store:** Registered vehicle and equipment assets, preventive maintenance inspection records, checklist items and results, reported deficiencies, severity classifications, resolution notes, timestamps, and readiness-related information. The simulated prototype would retain records in the same browser between visits, provided localStorage is not cleared. Readiness status would be calculated from inspection and deficiency records rather than stored separately.
+**We store:** Registered vehicle and equipment assets, preventive maintenance inspection records, checklist items and results, reported deficiencies, severity classifications, resolution notes, timestamps, and readiness-related information. Readiness is calculated from inspection and deficiency records rather than stored separately.
 
-**We do NOT store:** Passwords, real user authentication credentials, personal identification information, GPS locations, payment information, or unrelated inventory records. Submitted inspection and deficiency history would not be deleted through the application.
+**We do NOT store:** Passwords, real user authentication credentials, personal identification information, GPS locations, payment information, or unrelated inventory records. The single-user P1 application does not delete submitted inspection or deficiency history.
 
 **Sensitive fields:** None planned. The design uses fictional demonstration data without personal information. Browser localStorage is not secure storage and would not be appropriate for confidential or real operational maintenance records.
+
+**Approved P1 checklist seeds (Q4):** Specification §2 defines six fictional ChecklistItem records, C1–C3 for Vehicle and C4–C6 for Equipment, each with a description. These illustrative records are not approved technical-manual procedures.
 
 ---
 
@@ -156,25 +159,27 @@ erDiagram
 
 | Req ID | Method | Path | Request | Success response | Errors | Who can call it |
 |---|---|---|---|---|---|---|
-| R1–R5 | POST | `/assets` | `asset_id`, `name`, `type`, `model` | 201 Created; new Asset with generated UUID and Not assessed readiness | 400 invalid fields; 409 duplicate asset ID; 500 save failure | Anyone |
-| R4, R13, R17, R21–R23 | GET | `/assets` | Optional `search` and `readiness` filters | 200 OK; matching assets with calculated readiness | 400 invalid filter; 503 data unavailable | Anyone |
-| R1, R4, R12, R13, R16, R17 | GET | `/assets/{id}` | Asset UUID in path | 200 OK; asset details, Open deficiencies, and calculated readiness | 404 asset not found; 503 data unavailable | Anyone |
-| R6 | GET | `/assets/{id}/checklist` | Asset UUID in path | 200 OK; applicable checklist items for asset type | 404 asset or checklist not found | Anyone |
-| R7–R11, R13, R16, R18 | POST | `/assets/{id}/inspections` | Checklist results, N/A reasons, and descriptions/severities for failed items | 201 Created; submitted Inspection, linked Open deficiencies, and updated readiness; saved together | 400 incomplete or invalid answers; 404 asset not found; 500 save failure | Anyone |
-| R11, R12 | GET | `/inspections/{id}` | Inspection UUID in path | 200 OK; saved inspection, checklist results, and linked deficiencies | 404 inspection not found | Anyone |
-| R12, R13, R18 | GET | `/assets/{id}/deficiencies` | Asset UUID in path; optional `status` filter | 200 OK; deficiencies found through the asset's inspections | 400 invalid filter; 404 asset not found; 503 data unavailable | Anyone |
-| R12, R14-R15 | GET | `/deficiencies/{id}` | Deficiency UUID in path | 200 OK; deficiency details including description, severity, status, resolution notes, and resolved timestamp | 404 deficiency not found; 503 data unavailable | Anyone |
-| R14-R16 | PATCH | `/deficiencies/{id}` | `status: Resolved`, nonblank `resolution_notes` | 200 OK; updated deficiency, generated resolution timestamp, recalculated readiness, and remaining critical blockers | 400 invalid note; 404 deficiency not found; 409 already resolved; 500 save failure | Anyone |
-| R19, R20 | GET | `/assets/{id}/history` | Asset UUID in path | 200 OK; submitted inspections and resolved deficiency events, newest first | 404 asset not found; 503 history unavailable | Anyone |
+| R1–R5 | POST | `/assets` | `asset_id`, `name`, `type`, `model` | 201 Created; new Asset with generated UUID and Not assessed readiness | 400 invalid fields; 409 duplicate asset ID; 500 save failure | Demonstration user |
+| R4, R13, R17, R21–R23 | GET | `/assets` | Optional `search` and `readiness` filters | 200 OK; matching assets with calculated readiness | 400 invalid filter; 503 data unavailable | Demonstration user |
+| R1, R4, R12, R13, R16, R17 | GET | `/assets/{id}` | Asset UUID in path | 200 OK; asset details, Open deficiencies, and calculated readiness | 404 asset not found; 503 data unavailable | Demonstration user |
+| R6 | GET | `/assets/{id}/checklist` | Asset UUID in path | 200 OK; applicable checklist items for asset type | 404 asset or checklist not found | Demonstration user |
+| R7–R11, R13, R16, R18 | POST | `/assets/{id}/inspections` | Stable `Inspection.id`, checklist results, N/A reasons, and descriptions/severities for failed items | 201 Created; submitted Inspection, linked Open deficiencies, and updated readiness; saved together | 400 incomplete or invalid answers; 404 asset not found; 500 save failure | Demonstration user |
+| R11, R12 | GET | `/inspections/{id}` | Inspection UUID in path | 200 OK; saved inspection, checklist results, and linked deficiencies | 404 inspection not found | Demonstration user |
+| R12, R13, R18 | GET | `/assets/{id}/deficiencies` | Asset UUID in path; optional `status` filter | 200 OK; deficiencies found through the asset's inspections | 400 invalid filter; 404 asset not found; 503 data unavailable | Demonstration user |
+| R12, R14-R15 | GET | `/deficiencies/{id}` | Deficiency UUID in path | 200 OK; deficiency details including description, severity, status, resolution notes, and resolved timestamp | 404 deficiency not found; 503 data unavailable | Demonstration user |
+| R14-R16 | PATCH | `/deficiencies/{id}` | `status: Resolved`, nonblank `resolution_notes` | 200 OK; updated deficiency, generated resolution timestamp, recalculated readiness, and remaining critical blockers | 400 invalid note; 404 deficiency not found; 409 already resolved; 500 save failure | Demonstration user |
+| R19, R20 | GET | `/assets/{id}/history` | Asset UUID in path | 200 OK; submitted inspections and resolved deficiency events, newest first | 404 asset not found; 503 history unavailable | Demonstration user |
 
 **API design notes**
 
 - These endpoints are proposed contracts. The current prototype uses Vue and browser localStorage rather than a live HTTP server.
-- "Anyone" means a user of the single-user demonstration prototype. Real authentication and permissions are not implemented; final access rules require team approval under Q2.
+- All endpoints are available to the single demonstration user; the prototype has no login or role-based permissions (Q2). These rules do not define production access controls.
 - Readiness is calculated from inspection and deficiency records rather than stored as a separate database field.
 - Deficiencies identify their associated asset through `Deficiency.inspection_id → Inspection.id`, then `Inspection.asset_id → Asset.id`.
-- Inspection submission must validate the inspection, checklist results, and deficiencies together before saving them as one updated dataset in localStorage. The draft must remain available until saving succeeds. Retries must reuse a stable submission ID to prevent duplicate inspections or deficiencies. Test a forced save failure followed by a successful retry.
-- No DELETE endpoints are provided because the specification preserves submitted inspection and deficiency history.
+- Readiness follows the approved Q3 order in Specification §2: any Open Critical deficiency means Not ready; otherwise, no submitted PMCS means Not assessed; otherwise, any Open Noncritical deficiency means Attention required; otherwise Ready. If required inputs are invalid or unavailable, return Status unavailable with an error.
+- Q3 permits the demonstration user to resolve any Open deficiency, including Critical, using a nonblank resolution note. P1 does not require reinspection or inspection expiration; this is not an operational release-to-service policy.
+- Inspection submission validates the inspection, checklist results, and deficiencies together before one updated-dataset write. Retain the draft and last committed dataset on failure. Reuse the same stable `Inspection.id` on retry to prevent duplicates.
+- No DELETE, severity-edit, correction, or reopen operations are provided in P1. Submitted inspection results and deficiency history are preserved; corrections and reopening are deferred under Q6.
 - Optional P3 inspection notes are not included in this API contract until the corresponding field is added to the Inspection entity and approved.
 
 ---
