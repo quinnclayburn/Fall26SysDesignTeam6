@@ -61,6 +61,8 @@ This document turns the Spec's nouns into data and its user actions into endpoin
 | item_code | text | Unique with asset_type | Yes | R6 |
 | description | text | | Yes | R6, R7 |
 
+**Checklist seed data mapping:** The fictional checklist records C1–C6 defined in `specification.md` Section 2 map to `ChecklistItem.item_code`, not the UUID primary key `id`. Each record receives its own UUID, uses the specified `asset_type` and `description`, and is selected by asset type. C1–C3 apply to Vehicle assets; C4–C6 apply to Equipment assets.
+
 
 **Entity: Inspection**
 
