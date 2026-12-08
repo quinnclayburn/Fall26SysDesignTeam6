@@ -171,7 +171,7 @@ erDiagram
 
 - These endpoints are proposed contracts. The current prototype uses Vue and browser localStorage rather than a live HTTP server.
 - "Anyone" means a user of the single-user demonstration prototype. Real authentication and permissions are not implemented; final access rules require team approval under Q2.
-- Readiness is calculated from inspection and deficiency records rather than stored as a separate database field.
+- **Readiness calculation:** Readiness is calculated from inspection and deficiency records, not stored separately. Follow the ordered rule in `specification.md` Section 2. Missing, invalid, or unavailable inputs produce "Status unavailable" with an error. Otherwise, any Open Critical deficiency produces "Not ready"; no submitted inspection produces "Not assessed"; only Open Noncritical deficiencies produce "Attention required"; and a submitted inspection with no Open deficiencies produces "Ready". Later passing inspections do not resolve previous Open deficiencies. Mandatory reinspection and inspection expiration are not part of the P1 prototype.
 - Deficiencies identify their associated asset through `Deficiency.inspection_id → Inspection.id`, then `Inspection.asset_id → Asset.id`.
 - Inspection submission must validate the inspection, checklist results, and deficiencies together before saving them as one updated dataset in localStorage. The draft must remain available until saving succeeds. Retries must reuse a stable submission ID to prevent duplicate inspections or deficiencies. Test a forced save failure followed by a successful retry.
 - No DELETE endpoints are provided because the specification preserves submitted inspection and deficiency history.
