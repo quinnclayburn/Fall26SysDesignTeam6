@@ -2,7 +2,7 @@
 
 > **When:** Week 3 (Sections 1–2), Week 4 (Sections 3–4) · **Owner:** Architecture Lead (in a team of 4, the Plan owner) · **Done when:** every item in the SVC Self-Check at the end is true.
 >
-> **Version:** 1.0
+> **Version:** 1.1
 > **Approved on:** Pending team approval
 > **By:** Architecture Lead — Mustafa Almajmaie
 > Product Owner — William Byers
@@ -29,6 +29,7 @@ FieldWorks is a proposed web-based maintenance management system that will allow
 
 **Proposed localStorage convention (pending Q1 approval):** The simulated FieldWorks backend will use `fieldworks:v1:dataset` as its browser localStorage key. The key will contain one JSON dataset with Asset, ChecklistItem, Inspection, InspectionResult, and Deficiency collections, following the field definitions in `data-api-design.md` Section 1. This convention remains subject to team approval under Q1.
 ## 3. Screens & Build Order
+
 *Every screen a user sees, plus any non-screen part (such as the data layer), in the order you'll build them — anything you leave out, the agent will invent. Carry over what worked in the Week 3 prototype test. P1 first, one scenario end to end before the next: first the one that shows your data (usually browsing), then the riskiest.*
 
 | # | Screen or part | Route | Shows / does | Req IDs | Priority |
