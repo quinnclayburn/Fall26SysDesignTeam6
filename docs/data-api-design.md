@@ -2,7 +2,7 @@
 
 > **When:** Week 3 (Sections 0–2), Week 4 (Sections 3–4) · **Owner:** Architecture Lead (in a team of 4, the Data & API owner) · **Done when:** every item in the SVC Self-Check at the end is true.
 
-> **Version:** 1.1
+> **Version:** 1.2
 > **Approved on:** Pending team approval
 >
 > **Architecture Lead:** Mustafa Almajmaie
