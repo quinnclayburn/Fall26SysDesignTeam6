@@ -10,6 +10,23 @@ This is the one file the instructor checks each week. Each entry should be brief
 
 ---
 
+## Week 8 — December 9, 2026
+
+- **Done:**
+  - Will Byers: Completed the local P1 contingency implementation. Its Build Notes report 9/9 automated browser test groups and a browser-restart persistence check. Integration into the official build remains pending.
+  - Mustafa Almajmaie (Architecture Lead): Committed architecture updates for the localStorage convention, inspection retry behavior, readiness calculation, and checklist mapping; reported the revisions ready for final review.
+  - Quinn Clayburn (Delivery Lead): Completed the Week 7 browser rerun recorded in Tasks and merged the upstream document changes into `main` on December 9. Reviewed Will's contingency; Copilot-assisted browser smoke checks covered registration, Critical → Not ready, and deficiency resolution.
+- **Next:**
+  - Quinn, Mustafa, and Will: Reconcile the remaining document inconsistencies, confirm and integrate the contingency, perform the required person-checks against the approved documents, and verify the live GitHub Pages URL.
+  - Quinn: Complete any remaining T0/final-build checks in the repository root and update Build Notes.
+  - William and Quinn: Recruit at least three external participants, collect E1–E3, run and document E4, and update the Specification's evidence table.
+- **Blockers:** Contingency integration, team manual acceptance, document alignment, and Q5 external research remain outstanding. The contingency is local and unpublished.
+- **Open questions:** Q5 research evidence remains open.
+- **AI use:** Copilot assisted with merge review and a limited browser smoke check; no task status or approval was changed.
+- **Change request:** None. No scope expansion or deployment; contingency integration awaits team agreement.
+- **Instructor response:** ___
+
+---
 
 
 ## Week 7 — December 6, 2026
