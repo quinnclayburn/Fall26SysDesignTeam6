@@ -2,9 +2,8 @@
 
 > **When:** Week 3 (Sections 0–2), Week 4 (Sections 3–4) · **Owner:** Architecture Lead (in a team of 4, the Data & API owner) · **Done when:** every item in the SVC Self-Check at the end is true.
 
-> **Version:** 1.2 — Week 7 Architecture Alignment · **Updated:** December 3, 2026
-> **Approved on:** December 3, 2026 — team approval of this revision
-> **Decision basis:** Specification v1.4 records team approval of Q1–Q4 and Q6 on December 2, 2026, and Q7 on December 3, 2026, with no scope expansion
+> **Version:** 1.2
+> **Approved on:** Pending team approval
 >
 > **Architecture Lead:** Mustafa Almajmaie
 >
@@ -63,6 +62,8 @@ This document turns the Spec's nouns into data and its user actions into endpoin
 | asset_type | text (Vehicle or Equipment) | | Yes | R6 |
 | item_code | text | Unique with asset_type | Yes | R6 |
 | description | text | | Yes | R6, R7 |
+
+**Checklist seed data mapping:** The fictional checklist records C1–C6 defined in `specification.md` Section 2 map to `ChecklistItem.item_code`, not the UUID primary key `id`. Each record receives its own UUID, uses the specified `asset_type` and `description`, and is selected by asset type. C1–C3 apply to Vehicle assets; C4–C6 apply to Equipment assets.
 
 
 **Entity: Inspection**
@@ -159,22 +160,22 @@ erDiagram
 
 | Req ID | Method | Path | Request | Success response | Errors | Who can call it |
 |---|---|---|---|---|---|---|
-| R1–R5 | POST | `/assets` | `asset_id`, `name`, `type`, `model` | 201 Created; new Asset with generated UUID and Not assessed readiness | 400 invalid fields; 409 duplicate asset ID; 500 save failure | Demonstration user |
-| R4, R13, R17, R21–R23 | GET | `/assets` | Optional `search` and `readiness` filters | 200 OK; matching assets with calculated readiness | 400 invalid filter; 503 data unavailable | Demonstration user |
-| R1, R4, R12, R13, R16, R17 | GET | `/assets/{id}` | Asset UUID in path | 200 OK; asset details, Open deficiencies, and calculated readiness | 404 asset not found; 503 data unavailable | Demonstration user |
-| R6 | GET | `/assets/{id}/checklist` | Asset UUID in path | 200 OK; applicable checklist items for asset type | 404 asset or checklist not found | Demonstration user |
-| R7–R11, R13, R16, R18 | POST | `/assets/{id}/inspections` | Stable `Inspection.id`, checklist results, N/A reasons, and descriptions/severities for failed items | 201 Created; submitted Inspection, linked Open deficiencies, and updated readiness; saved together | 400 incomplete or invalid answers; 404 asset not found; 500 save failure | Demonstration user |
-| R11, R12 | GET | `/inspections/{id}` | Inspection UUID in path | 200 OK; saved inspection, checklist results, and linked deficiencies | 404 inspection not found | Demonstration user |
-| R12, R13, R18 | GET | `/assets/{id}/deficiencies` | Asset UUID in path; optional `status` filter | 200 OK; deficiencies found through the asset's inspections | 400 invalid filter; 404 asset not found; 503 data unavailable | Demonstration user |
-| R12, R14-R15 | GET | `/deficiencies/{id}` | Deficiency UUID in path | 200 OK; deficiency details including description, severity, status, resolution notes, and resolved timestamp | 404 deficiency not found; 503 data unavailable | Demonstration user |
-| R14-R16 | PATCH | `/deficiencies/{id}` | `status: Resolved`, nonblank `resolution_notes` | 200 OK; updated deficiency, generated resolution timestamp, recalculated readiness, and remaining critical blockers | 400 invalid note; 404 deficiency not found; 409 already resolved; 500 save failure | Demonstration user |
-| R19, R20 | GET | `/assets/{id}/history` | Asset UUID in path | 200 OK; submitted inspections and resolved deficiency events, newest first | 404 asset not found; 503 history unavailable | Demonstration user |
+| R1–R5 | POST | `/assets` | `asset_id`, `name`, `type`, `model` | 201 Created; new Asset with generated UUID and Not assessed readiness | 400 invalid fields; 409 duplicate asset ID; 500 save failure | Anyone |
+| R4, R13, R17, R21–R23 | GET | `/assets` | Optional `search` and `readiness` filters | 200 OK; matching assets with calculated readiness | 400 invalid filter; 503 data unavailable | Anyone |
+| R1, R4, R12, R13, R16, R17 | GET | `/assets/{id}` | Asset UUID in path | 200 OK; asset details, Open deficiencies, and calculated readiness | 404 asset not found; 503 data unavailable | Anyone |
+| R6 | GET | `/assets/{id}/checklist` | Asset UUID in path | 200 OK; applicable checklist items for asset type | 404 asset or checklist not found | Anyone |
+| R7–R11, R13, R16, R18 | POST | `/assets/{id}/inspections` |`id` (stable Inspection UUID generated once), checklist results, N/A reasons, and descriptions/severities for failed items | 201 Created; submitted Inspection, linked Open deficiencies, and updated readiness; saved together | 400 incomplete or invalid answers; 404 asset not found; 500 save failure | Anyone |
+| R11, R12 | GET | `/inspections/{id}` | Inspection UUID in path | 200 OK; saved inspection, checklist results, and linked deficiencies | 404 inspection not found | Anyone |
+| R12, R13, R18 | GET | `/assets/{id}/deficiencies` | Asset UUID in path; optional `status` filter | 200 OK; deficiencies found through the asset's inspections | 400 invalid filter; 404 asset not found; 503 data unavailable | Anyone |
+| R12, R14-R15 | GET | `/deficiencies/{id}` | Deficiency UUID in path | 200 OK; deficiency details including description, severity, status, resolution notes, and resolved timestamp | 404 deficiency not found; 503 data unavailable | Anyone |
+| R14-R16 | PATCH | `/deficiencies/{id}` | `status: Resolved`, nonblank `resolution_notes` | 200 OK; updated deficiency, generated resolution timestamp, recalculated readiness, and remaining critical blockers | 400 invalid note; 404 deficiency not found; 409 already resolved; 500 save failure | Anyone |
+| R19, R20 | GET | `/assets/{id}/history` | Asset UUID in path | 200 OK; submitted inspections and resolved deficiency events, newest first | 404 asset not found; 503 history unavailable | Anyone |
 
 **API design notes**
 
 - These endpoints are proposed contracts. The current prototype uses Vue and browser localStorage rather than a live HTTP server.
-- All endpoints are available to the single demonstration user; the prototype has no login or role-based permissions (Q2). These rules do not define production access controls.
-- Readiness is calculated from inspection and deficiency records rather than stored as a separate database field.
+- "Anyone" means a user of the single-user demonstration prototype. Real authentication and permissions are not implemented; final access rules require team approval under Q2.
+- **Readiness calculation:** Readiness is calculated from inspection and deficiency records, not stored separately. Follow the ordered rule in `specification.md` Section 2. Missing, invalid, or unavailable inputs produce "Status unavailable" with an error. Otherwise, any Open Critical deficiency produces "Not ready"; no submitted inspection produces "Not assessed"; only Open Noncritical deficiencies produce "Attention required"; and a submitted inspection with no Open deficiencies produces "Ready". Later passing inspections do not resolve previous Open deficiencies. Mandatory reinspection and inspection expiration are not part of the P1 prototype.
 - Deficiencies identify their associated asset through `Deficiency.inspection_id → Inspection.id`, then `Inspection.asset_id → Asset.id`.
 - Readiness follows the approved Q3 order in Specification §2: any Open Critical deficiency means Not ready; otherwise, no submitted PMCS means Not assessed; otherwise, any Open Noncritical deficiency means Attention required; otherwise Ready. If required inputs are invalid or unavailable, return Status unavailable with an error.
 - Q3 permits the demonstration user to resolve any Open deficiency, including Critical, using a nonblank resolution note. P1 does not require reinspection or inspection expiration; this is not an operational release-to-service policy.

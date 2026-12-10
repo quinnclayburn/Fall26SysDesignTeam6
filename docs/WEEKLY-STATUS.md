@@ -24,8 +24,8 @@ This is the one file the instructor checks each week. Each entry should be brief
 - **Blockers:** The browser rerun is supporting evidence, not final team acceptance. Q5 research evidence remains unrecorded, and a fresh from-T0 agent rerun was not started in this session.
 - **Open questions:** Q1–Q4, Q6, and Q7 are resolved by team approval; Q5 research evidence remains open.
 - **AI use:** Quinn used VS Code Copilot to compare the Week 7 status with the example and guide and to help draft and revise the entry. Quinn reviewed and directed the revisions.
-- **Change request:** None. Q7 approval confirms the current P1 scope without expansion.
-- **Instructor response:** ___
+- **Change request:** None recorded; the v1.2 draft proposes clarifications without claiming an approved scope change.
+- **Instructor response:** *jLyst: Approved*
 
 ---
 
