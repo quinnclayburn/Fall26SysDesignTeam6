@@ -1,0 +1,38 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000011",
+    "asset_type": "Vehicle",
+    "item_code": "C1",
+    "description": "Inspect tires and wheels"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000012",
+    "asset_type": "Vehicle",
+    "item_code": "C2",
+    "description": "Check for visible fluid leaks"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000013",
+    "asset_type": "Vehicle",
+    "item_code": "C3",
+    "description": "Inspect lights and indicators"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000014",
+    "asset_type": "Equipment",
+    "item_code": "C4",
+    "description": "Inspect visible structural condition"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000015",
+    "asset_type": "Equipment",
+    "item_code": "C5",
+    "description": "Inspect guards and protective components"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000016",
+    "asset_type": "Equipment",
+    "item_code": "C6",
+    "description": "Check for loose or damaged components"
+  }
+]
