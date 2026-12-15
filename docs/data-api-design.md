@@ -3,13 +3,13 @@
 > **When:** Week 3 (Sections 0–2), Week 4 (Sections 3–4) · **Owner:** Architecture Lead (in a team of 4, the Data & API owner) · **Done when:** every item in the SVC Self-Check at the end is true.
 
 > **Version:** 1.2
-> **Approved on:** Pending team approval
+> **Approved on:** December 14, 2026
 >
-> **Architecture Lead:** Mustafa Almajmaie
+> **Architecture Lead:** Mustafa Almajmaie — approved
 >
-> **Product Owner:** William Byers
+> **Product Owner:** William Byers — approved
 >
-> **Delivery Lead:** Quinn Clayburn
+> **Delivery Lead:** Quinn Clayburn — approved
 > **Filled-in Example:** `docs/examples/data-api-design-example.md`
 
 This document turns the Spec's nouns into data and its user actions into endpoints. If the built app and this document disagree, this document wins until it's deliberately changed. Unresolved questions go in the Spec's Open Questions.
@@ -189,5 +189,5 @@ erDiagram
 
 - [x] **Simple**
 - [x] **Valuable**
-- [ ] **Complete** — the database matches ADR-00; every P1 requirement that stores or reads data has its entity and endpoint; every FK has a delete rule; the ERD renders and shows cardinality; the normalization check is done, with any exception explained; every endpoint says who can call it; the team has approved it.
+- [x] **Complete** — the database matches ADR-00; every P1 requirement that stores or reads data has its entity and endpoint; every FK has a delete rule; the ERD renders and shows cardinality; the normalization check is done, with any exception explained; every endpoint says who can call it; the team approved it December 14, 2026.
 

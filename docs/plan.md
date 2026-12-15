@@ -3,7 +3,7 @@
 > **When:** Week 3 (Sections 1–2), Week 4 (Sections 3–4) · **Owner:** Architecture Lead (in a team of 4, the Plan owner) · **Done when:** every item in the SVC Self-Check at the end is true.
 >
 > **Version:** 1.1
-> **Approved on:** Pending team approval
+> **Approved on:** December 14, 2026
 > **By:** Architecture Lead — Mustafa Almajmaie
 > Product Owner — William Byers
 > Delivery Lead — Quinn Clayburn
@@ -67,6 +67,6 @@ FieldWorks is a proposed web-based maintenance management system that will allow
 ## SVC Self-Check
 - [x] **Simple** — the approach reads in under a minute; each ADR states one decision.
 - [x] **Valuable** — every ADR and screen has a requirement ID; every "Why this one" names a real trade-off, not "it was easier."
-- [ ] **Complete** — ADR-00 names the full stack, starter skill, and database; every P1 requirement is covered by a screen or part; P1 comes first, one scenario end to end at a time; every risk has a mitigation; the team has approved it before Tasks are written.
+- [x] **Complete** — ADR-00 names the full stack, starter skill, and database; every P1 requirement is covered by a screen or part; P1 comes first, one scenario end to end at a time; every risk has a mitigation; the team approved it December 14, 2026.
 
 

@@ -5,9 +5,9 @@
 > **Architecture Lead:** Mustafa  
 > **Delivery Lead:** Quinn  
 >
-> **Sponsor decision:** Pending — Go / No-go  
-> **By:** Course instructor / project sponsor  
-> **Date:** Pending
+> **Sponsor decision:** Go
+> **By:** Course instructor / project sponsor; team-approved December 14, 2026
+> **Date:** December 14, 2026
 
 ## 1. Problem
 
@@ -55,4 +55,4 @@ Proceed with FieldWorks as a focused web application for vehicle and equipment p
 
 - [x] **Simple** — The business case is concise and avoids implementation details.
 - [x] **Valuable** — Identifies a specific audience, maintenance problem, and measurable success criterion.
-- [ ] **Complete** — Alternatives, costs, and recommendation are documented; sponsor decision remains pending.
+- [x] **Complete** — Alternatives, costs, and recommendation are documented; the sponsor decision is approved by the team.
