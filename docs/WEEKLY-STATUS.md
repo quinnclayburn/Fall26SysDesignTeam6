@@ -10,6 +10,22 @@ This is the one file the instructor checks each week. Each entry should be brief
 
 ---
 
+## Week 9 — December 15, 2026
+
+- **Done:**
+  - Quinn Clayburn (Delivery Lead): Ran the P1 app build and deployed FieldWorks to GitHub Pages. Live URL: https://quinnclayburn.github.io/Fall26SysDesignTeam6/#/assets. The deployed app is commit `cf03a11` (`Build final FieldWorks P1 app`).
+  - Quinn: Performed the fresh-fixture T18 person-run and recorded the results and screenshots in [T18 person-run evidence](./evidence/T18/person-acceptance.md). T18 remains In progress pending teammate review.
+- **Next:**
+  - Team: Review the T18 evidence and update the task status after independent review.
+  - William Byers and Quinn: Complete Q5 external research and update the Specification's E1–E4 evidence table.
+- **Blockers:** T18 teammate review and Q5 external research evidence remain outstanding.
+- **Open questions:** Q5 research evidence remains open.
+- **AI use:** Copilot assisted with the T18 test guidance and evidence write-up; Quinn performed and reviewed the person-run.
+- **Change request:** None. No scope expansion.
+- **Instructor response:** ___
+
+---
+
 ## Week 8 — December 9, 2026
 
 - **Done:**
