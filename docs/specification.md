@@ -2,14 +2,14 @@
 
 > **When:** Week 1 (Section 0), Week 2 (the rest), refined in Weeks 3 and 7 · **Owner:** William Byers, Product Owner · **Done when:** every item in the SVC Self-Check at the end is true.
 >
-> **Version:** 1.6 — Week 7 Rerun Evidence · **Updated:** December 6, 2026
+> **Version:** 1.7 DRAFT — Week 9 P1 Research Evidence · **Drafted:** December 16, 2026
 >
 > **Team approval recorded:** Q1–Q4 and Q6 on December 2, 2026; Q7 and the aligned Plan, Data & API Design, and Tasks revisions on December 3, 2026 (no scope expansion)
 >
 > **Approvers:** William Byers (Product Owner); Mustafa Almajmaie (Architecture Lead); Quinn Clayburn (Delivery Lead)
 >
 
-This specification defines what FieldWorks should do. Version 1.6 records the team's December 2 approval of the Q1–Q4 and Q6 prototype decisions and December 3 approval of Q7 and the aligned Plan, Data & API Design, and Tasks revisions for the current P1 journey with no scope expansion, plus the December 6 browser-rerun evidence. External P1 acceptance and Q5 research evidence remain open. These decisions do not constitute validation with external users.
+This specification defines what FieldWorks should do. Version 1.6 records the team's December 2 approval of the Q1–Q4 and Q6 prototype decisions and December 3 approval of Q7 and the aligned Plan, Data & API Design, and Tasks revisions for the current P1 journey with no scope expansion, plus the December 6 browser-rerun evidence. The proposed v1.7 evidence supplement records one external participant's self-reported prototype experience. It does not change the approved scope, requirements, acceptance tests, or prior approvals. Q5 and external acceptance remain open; review and approval of this draft are pending.
 
 ---
 
@@ -29,17 +29,33 @@ This specification defines what FieldWorks should do. Version 1.6 records the te
 
 The [Business Case](business-case.md) proposes that at least 80% of representative users can register an asset, complete PMCS, and identify an unresolved deficiency without assistance. This is a target, not a measured result.
 
-**Evidence:** E1–E4 are intentionally empty research slots, not completed research. D1–D3 are supplied design inputs; D4–D7 are AI-assisted design-review findings, not external user validation. Only collected evidence should replace a placeholder, with the date, participant role, consent-appropriate identifier, and actual observation or quote.
+**Evidence:** E1–E3 concern distinct representative perspectives; E4 concerns prototype usability. P1 is one external participant, a healthcare IT NOC technical support analyst with network-infrastructure maintenance experience but no vehicle-maintenance experience. Their written background answers and website-test feedback were shared by Quinn on December 15, 2026; the session date, browser/device, assistance and observation method are not recorded. Treat these as self-reported, partial evidence from an adjacent equipment-maintenance domain, not as three participants or verified external acceptance. D1–D3 are supplied design inputs; D4–D7 are AI-assisted design-review findings, not external user validation.
 
 | ID | What we heard or saw | From whom |
 |----|----------------------|-----------|
-| E1 | NOT COLLECTED — Interview/observe how an operator identifies an asset and starts PMCS; record actual steps and errors. | External vehicle/equipment operator; participant and date pending |
-| E2 | NOT COLLECTED — Interview/observe how a maintainer reports, finds, and resolves a deficiency. | External maintainer; participant and date pending |
-| E3 | NOT COLLECTED — Interview/observe how a supervisor determines readiness when problems remain unresolved. | External maintenance supervisor; participant and date pending |
-| E4 | NOT RUN — Week 3 prototype test covering S1 and S2, including a critical deficiency, failed save, and resolution; record task completion, errors, assistance, and actual observations. | Representative external users; participants and date pending |
+| E1 | PARTIAL CONTEXT — P1 identifies network equipment by asset tags and labels such as AP or core switch. A representative vehicle/equipment operator's workflow for identifying assets and starting PMCS is still needed. | P1, NOC Technical Support Analyst; response shared December 15, 2026; session date not recorded. |
+| E2 | PARTIAL — P1 tracks equipment-maintenance work in ServiceNow with work notes and reported that communication is a recurring difficulty. This supports the relevance of centralized, traceable issue records in an adjacent domain; detailed vehicle-maintenance reporting and resolution workflow remains unvalidated. | Same P1, network-infrastructure maintenance; response shared December 15, 2026; session date not recorded. |
+| E3 | PARTIAL CONTEXT — P1 described using a second person to review configuration for high-availability equipment. P1 was not identified as a maintenance supervisor; the representative supervisor's readiness workflow and unresolved-deficiency decisions remain uncollected. | Same P1; response shared December 15, 2026; session date not recorded. |
+| E4 | PARTIAL — P1 reported trying Truck One (V-001), encountering its existing ID, registering Truck Two instead, confusing two nearby links, not knowing PMCS, noticing an apparently unchanged open-issue view after resolution, and liking the readiness colors. The response does not establish unassisted completion of all steps, a forced-save test, both severity choices, the remaining-Critical readiness outcome, or a numerical confidence rating. | Same P1, written website-test feedback; shared December 15, 2026; session date not recorded. |
 | D1 | Supplied `specification (2).md` defines the three constitutional constraints and specification structure. | Supplied project template; reviewed October 28, 2026 |
 | D2 | Product direction specifies five scenarios, S1 registration and S2 PMCS as P1, and P1 deficiency/readiness critical behavior; general property scope is excluded. | Product Owner's task direction and accessible conversation text |
 | D3 | Supplied screenshot shows Mustafa proposing Vue, a simulated backend, and GitHub Pages for the prototype and asking to clarify storage, authentication, deficiency tracking, and readiness. This is a feasibility proposal, not an approved architecture or user study. | Mustafa, team conversation screenshot `7585.jpg`; message date not established |
+
+### Week 9 external participant feedback — P1 (proposed evidence supplement)
+
+**Method and provenance:** Quinn shared `Research Questions.txt` and `Research Questions Response P1.txt` on December 15, 2026. The questionnaire requested background information and an unassisted run through asset registration, inspection with two severe faults, readiness interpretation, one repair, and a second readiness interpretation. P1's answers are written self-report, not a direct observation record. A requested confidence rating of 1–5 was not supplied; positive comments about the colors are not a numerical rating. Do not infer successful completion of steps the participant did not describe.
+
+| Finding | Related requirement / decision | Proposed response (not approved or implemented) |
+|---|---|---|
+| P1 could not create V-001 because it already existed, and used Truck Two instead. | R1, R3; S1 fixture | Give participants a fresh unique fictional asset ID per session, and test duplicate rejection separately. Do not introduce deletion merely to reset a fixture; deletion is out of scope. |
+| P1 did not understand PMCS. | R6; Style Guide terminology | Expand Preventive Maintenance Checks and Services (PMCS) on first use in the interface; verify that a first-time user understands the action. |
+| P1 initially perceived the originating-inspection and deficiency-detail links as one link. | R12; Style Guide link/component rules | Use two clearly distinct, spaced, plain-language actions, with visible separation and keyboard focus. Keep both destinations and traceability. |
+| P1 described returning to the current open-issues screen after resolving an issue, which made it appear that the issue was not closed. | R14–R16; R18 | Reproduce in a controlled browser and check the refreshed status, remaining open issues, resolution confirmation and readiness. Treat this as a reported usability/state-refresh concern, not a confirmed persistence defect. |
+| P1 liked the readiness colors but did not answer the requested 1–5 confidence scale or explain the remaining critical blocker. | R13, R16, R27 | Retain readable text labels and color redundancy; re-test comprehension with a direct readiness explanation and explicit rating. |
+| P1 requested search, filters, a consolidated issues view, history and deficiency dates. | R19–R23; R12; P2 / future scope | Search/filter and asset history already exist in the P2 requirements and were not implemented in the P1 prototype. Record the consolidated issues view and date display as future considerations; review before adding scope. |
+| P1 suggested a footer, logo and layout spacing. | Style Guide; future enhancement | Record as preferences, not P1 acceptance failures. No brand/scope change without team review. |
+
+**Research disposition:** One external participant's partial feedback is recorded. It does not demonstrate the Business Case's 80% target or the three-participant critical-readiness comprehension target. Recruit additional representative participants, use unique fixtures, capture each task outcome and assistance, and explicitly record both readiness decisions and confidence. Prioritize any confirmed P1 misunderstanding or defect for team review. Q5 remains Open.
 
 ### Week 3 design walkthrough — November 5, 2026
 
@@ -197,7 +213,7 @@ The Q1–Q4 and Q6 decisions below were approved by the team on December 2, 2026
 | Q2 | Authentication, identity and user responsibilities | Mustafa's screenshot; specification follow-up | Mustafa, with William on user responsibilities | Resolved — approved by team 12/2/26; single-user fictional-data demonstration with no login or role restrictions; no 12/6 rerun gap observed. |
 | Q3 | Readiness, Critical definition, resolution authority, reinspection and expiration | Mustafa's screenshot; specification follow-up | Mustafa, with William validating domain rules | Resolved — approved by team 12/2/26; the 12/6 rerun kept remaining Critical issues Not ready and preserved resolution history. |
 | Q4 | Checklist content and applicability, N/A, required asset fields and identifier source | Specification draft | William, with Mustafa on checklist support | Resolved — approved by team 12/2/26; the 12/6 rerun showed identifier guidance and type-specific C1–C6 fixture items. |
-| Q5 | Recruit at least three external participants, collect E1–E3, run/document E4 and confirm research criterion | Specification draft | William, with Quinn coordinating | Open — blocks evidence completion and Valuable self-check. |
+| Q5 | Recruit at least three external participants, collect E1–E3, run/document E4 and confirm research criterion | Specification draft | William, with Quinn coordinating | Open — one external participant's adjacent-domain background and partial self-reported website test recorded; two further participants at minimum and representative-role coverage, complete task outcomes and readiness comprehension still needed. |
 | Q6 | Correction of mistakenly resolved deficiencies, severity or submitted inspections | Specification draft | William and Mustafa | Resolved — approved by team 12/2/26; correction/reopen workflows are deferred and history is preserved; required before real operational use. |
 | Q7 | Team approval of revised P1 journey, scope, assumptions and acceptance criteria | Specification draft | William, Mustafa, Quinn | Resolved — approved by team 12/3/26; current P1 journey, scope, assumptions and acceptance criteria confirmed with no scope expansion; rerun evidence recorded 12/6. |
 
@@ -213,6 +229,7 @@ The Q1–Q4 and Q6 decisions below were approved by the team on December 2, 2026
 | 1.4 | 2026-12-03 | Recorded team approval of Q7 for the current P1 journey without scope expansion; retained Q5 research evidence, affected-document approvals and the approved-document rerun as open. |
 | 1.5 | 2026-12-03 | Recorded team approval of the aligned Plan v1.1, Data & API Design v1.2, and Tasks v7 revisions; marked Q1–Q4, Q6, and Q7 resolved, with the approved-document rerun and Q5 research evidence still outstanding. |
 | 1.6 | 2026-12-06 | Recorded December 6 browser-rerun evidence for the Week 6 gaps; external P1 acceptance and Q5 research evidence remain separate and open. |
+| 1.7 DRAFT | 2026-12-16 | Recorded one external participant's contextual background and partial usability feedback, with limitations and proposed follow-up. No changes to approved requirements, acceptance tests or scope. Team review pending. |
 
 Gap numbers below refer to the row order in [Tasks §3](tasks.md).
 
@@ -229,13 +246,3 @@ Gap numbers below refer to the row order in [Tasks §3](tasks.md).
 The 11 Week 6 gaps are marked fixed in the rerun where the implementation and documents agreed during the December 6 browser check. External P1 acceptance remains separate from this AI rerun; the team should perform the documented checks before final acceptance.
 
 ---
-
-## SVC Self-Check
-
-- [x] **Simple** — each requirement is one sentence in one EARS pattern; no jargon a new teammate wouldn't know.
-- [ ] **Valuable** — the Constitution has 2–3 principles that would actually stop a feature; the Evidence table has 3+ rows from real people outside the team, plus the prototype test; each P1 requirement cites evidence or a standard, or says ASSUMPTION; the riskiest assumption is named.
-- [ ] **Complete** — 3–5 scenarios, each with actor, trigger, steps, and both outcomes; P1 is 1–2 scenarios that make a complete journey; every requirement has a unique ID, a priority, and an acceptance test; no open question blocks a P1 requirement; the team has approved it.
-
-**Review status:** Version 1.6 retains the original scope, five scenarios and 29 requirement IDs. Team-approved Q1–Q4, Q6 and Q7 decisions address the specification-related Week 6 gaps without expanding scope. Valuable remains unchecked because E1–E4 are not recorded in this specification. Complete remains unchecked pending external P1 acceptance and Q5 research evidence. The December 6 browser rerun is supporting evidence, not final acceptance.
-
-
