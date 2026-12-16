@@ -229,7 +229,7 @@ The Q1–Q4 and Q6 decisions below were approved by the team on December 2, 2026
 | 1.4 | 2026-12-03 | Recorded team approval of Q7 for the current P1 journey without scope expansion; retained Q5 research evidence, affected-document approvals and the approved-document rerun as open. |
 | 1.5 | 2026-12-03 | Recorded team approval of the aligned Plan v1.1, Data & API Design v1.2, and Tasks v7 revisions; marked Q1–Q4, Q6, and Q7 resolved, with the approved-document rerun and Q5 research evidence still outstanding. |
 | 1.6 | 2026-12-06 | Recorded December 6 browser-rerun evidence for the Week 6 gaps; external P1 acceptance and Q5 research evidence remain separate and open. |
-| 1.7 DRAFT | 2026-12-16 | Recorded one external participant's contextual background and partial usability feedback, with limitations and proposed follow-up. No changes to approved requirements, acceptance tests or scope. Team review pending. |
+| 1.7 DRAFT | 2026-12-16 | Recorded one external participant's contextual background and partial usability feedback, with limitations and proposed follow-up. Aligned Section 6 with all 12 documented Tasks gaps and linked the later T18 save-failure evidence. No changes to approved requirements, acceptance tests or scope. Team review pending. |
 
 Gap numbers below refer to the row order in [Tasks §3](tasks.md).
 
@@ -242,7 +242,8 @@ Gap numbers below refer to the row order in [Tasks §3](tasks.md).
 | 6, 10 | Section 2 and R13/R16 clarify mandatory Critical override and full readiness order. The rerun showed a resolved Critical issue leave `Not ready` while another Critical issue remained Open. |
 | 8 | No product requirement change needed; approved Tasks v7 corrects T4 sequencing/dependencies. The rerun showed the prototype notice on registration, asset detail, and PMCS screens. |
 | 11 | Section 2 and R14/R16 specify prototype resolution authority and no mandatory reinspection. The rerun resolved an Open Critical deficiency with a nonblank note and preserved the remaining deficiency. |
+| 12 | R10 and Q1 define retention of the PMCS draft on save failure, no partial records, and reuse of the stable Inspection ID on retry. The December 6 rerun did not force a PMCS save failure. In the [December 15 T18 person-run](evidence/T18/person-acceptance.md), a forced failure retained the form and left dataset counts unchanged; retry saved the inspection and both deficiencies. This later functional evidence is separate from the Week 7 rerun and external-user research. |
 
-The 11 Week 6 gaps are marked fixed in the rerun where the implementation and documents agreed during the December 6 browser check. External P1 acceptance remains separate from this AI rerun; the team should perform the documented checks before final acceptance.
+The 12 documented gaps in Tasks §3 are marked fixed in the rerun where the implementation and documents agreed during the December 6 browser check. Gaps 3 and 12 were not verified in that rerun; the December 15 T18 person-run subsequently provided supporting functional evidence for gap 12. External P1 acceptance remains separate from these checks.
 
 ---
