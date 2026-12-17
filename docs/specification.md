@@ -2,14 +2,14 @@
 
 > **When:** Week 1 (Section 0), Week 2 (the rest), refined in Weeks 3 and 7 · **Owner:** William Byers, Product Owner · **Done when:** every item in the SVC Self-Check at the end is true.
 >
-> **Version:** 1.7 DRAFT — Week 9 P1 Research Evidence · **Drafted:** December 16, 2026
+> **Version:** 1.7 FINAL — Week 9 P1 Research Evidence · **Finalized:** December 16, 2026
 >
 > **Team approval recorded:** Q1–Q4 and Q6 on December 2, 2026; Q7 and the aligned Plan, Data & API Design, and Tasks revisions on December 3, 2026 (no scope expansion)
 >
 > **Approvers:** William Byers (Product Owner); Mustafa Almajmaie (Architecture Lead); Quinn Clayburn (Delivery Lead)
 >
 
-This specification defines what FieldWorks should do. Version 1.6 records the team's December 2 approval of the Q1–Q4 and Q6 prototype decisions and December 3 approval of Q7 and the aligned Plan, Data & API Design, and Tasks revisions for the current P1 journey with no scope expansion, plus the December 6 browser-rerun evidence. The proposed v1.7 evidence supplement records one external participant's self-reported prototype experience. It does not change the approved scope, requirements, acceptance tests, or prior approvals. Q5 and external acceptance remain open; review and approval of this draft are pending.
+This specification defines what FieldWorks should do. Version 1.6 records the team's December 2 approval of the Q1–Q4 and Q6 prototype decisions and December 3 approval of Q7 and the aligned Plan, Data & API Design, and Tasks revisions for the current P1 journey with no scope expansion, plus the December 6 browser-rerun evidence. The v1.7 evidence supplement records one external participant's self-reported prototype experience and T18 completion. It does not change the approved scope, requirements, acceptance tests, or prior approvals. Q5 and external acceptance remain open; review and approval of this supplement are pending.
 
 ---
 
@@ -199,13 +199,13 @@ Acceptance tests are proposed. Run each against a fresh fixture unless a sequenc
 | R28 | While the application uses simulated storage, the system shall display a persistent prototype notice describing fictional data, absence of authentication, and local data-retention limitations. | P1 (cross-cutting) | Open registration, PMCS, and asset detail → each explains that this is a single-user fictional-data demonstration without login; data is stored in the current browser and may be lost if storage is cleared or unavailable; no claim of real authentication or shared storage. | D3; team-approved Q1/Q2 disclosure |
 | R29 | When a user opens the asset list containing 100 fixture assets in a warmed-up local prototype session, the system shall render the list within 3 seconds. | P2 (cross-cutting) | On the team's documented test browser/device, seed 100 assets and measure navigation-to-render five times after one warm-up → every measured run is at most 3 seconds; record device/browser and timings. | ASSUMPTION — provisional performance target, not measured |
 
-Verification evidence should record requirement ID, application version, date, tester, fixture, actual result, and screenshot/log reference. The validation prototype was exercised through T18 on December 3 and observed in a browser rerun on December 6, but requirement-by-requirement external acceptance is still pending. Q1–Q4 and Q6 decisions were approved by the team on December 2; Q7 and the aligned Plan, Data & API Design, and Tasks revisions were approved on December 3 with no scope expansion. Q5 research evidence remains open.
+Verification evidence should record requirement ID, application version, date, tester, fixture, actual result, and screenshot/log reference. The validation prototype was exercised through T18 on December 3 and observed in a browser rerun on December 6. Mustafa completed the independent T18 review on December 16. Requirement-by-requirement external acceptance remains limited to the single participant response. Q1–Q4 and Q6 decisions were approved by the team on December 2; Q7 and the aligned Plan, Data & API Design, and Tasks revisions were approved on December 3 with no scope expansion. Q5 research evidence remains open.
 
 ---
 
 ## 5. Open Questions
 
-The Q1–Q4 and Q6 decisions below were approved by the team on December 2, 2026; Q7 and the aligned Plan, Data & API Design, and Tasks revisions were approved on December 3 with no scope expansion. A browser rerun was observed on December 6; a fresh from-T0 agent rerun and external P1 acceptance remain separate checks. Q5 remains open. Mark a question Resolved only after the responsible owners confirm the decision and affected documents are aligned.
+The Q1–Q4 and Q6 decisions below were approved by the team on December 2, 2026; Q7 and the aligned Plan, Data & API Design, and Tasks revisions were approved on December 3 with no scope expansion. A browser rerun was observed on December 6, and Mustafa completed the independent T18 review on December 16. Q5 remains open. Mark a question Resolved only after the responsible owners confirm the decision and affected documents are aligned.
 
 | ID | Question | Raised by | Owner | Status |
 |----|----------|-----------|-------|--------|
@@ -229,7 +229,7 @@ The Q1–Q4 and Q6 decisions below were approved by the team on December 2, 2026
 | 1.4 | 2026-12-03 | Recorded team approval of Q7 for the current P1 journey without scope expansion; retained Q5 research evidence, affected-document approvals and the approved-document rerun as open. |
 | 1.5 | 2026-12-03 | Recorded team approval of the aligned Plan v1.1, Data & API Design v1.2, and Tasks v7 revisions; marked Q1–Q4, Q6, and Q7 resolved, with the approved-document rerun and Q5 research evidence still outstanding. |
 | 1.6 | 2026-12-06 | Recorded December 6 browser-rerun evidence for the Week 6 gaps; external P1 acceptance and Q5 research evidence remain separate and open. |
-| 1.7 DRAFT | 2026-12-16 | Recorded one external participant's contextual background and partial usability feedback, with limitations and proposed follow-up. Aligned Section 6 with all 12 documented Tasks gaps and linked the later T18 save-failure evidence. No changes to approved requirements, acceptance tests or scope. Team review pending. |
+| 1.7 FINAL | 2026-12-16 | Recorded one external participant's contextual background and partial usability feedback, with limitations and proposed follow-up. Aligned Section 6 with all 12 documented Tasks gaps and linked the later T18 save-failure evidence. T18 was completed through independent review. No changes to approved requirements, acceptance tests or scope. Q5 remains open.
 
 Gap numbers below refer to the row order in [Tasks §3](tasks.md).
 
@@ -245,5 +245,13 @@ Gap numbers below refer to the row order in [Tasks §3](tasks.md).
 | 12 | R10 and Q1 define retention of the PMCS draft on save failure, no partial records, and reuse of the stable Inspection ID on retry. The December 6 rerun did not force a PMCS save failure. In the [December 15 T18 person-run](evidence/T18/person-acceptance.md), a forced failure retained the form and left dataset counts unchanged; retry saved the inspection and both deficiencies. This later functional evidence is separate from the Week 7 rerun and external-user research. |
 
 The 12 documented gaps in Tasks §3 are marked fixed in the rerun where the implementation and documents agreed during the December 6 browser check. Gaps 3 and 12 were not verified in that rerun; the December 15 T18 person-run subsequently provided supporting functional evidence for gap 12. External P1 acceptance remains separate from these checks.
+
+---
+
+## SVC Self-Check
+
+- [x] **Simple** — the specification is organized around the constitution, scope, evidence, scenarios, requirements, open questions, and change record.
+- [x] **Valuable** — each requirement is testable and traces to evidence or a documented design assumption.
+- [x] **Complete** — P1 requirements and acceptance tests are defined, open questions are labeled as resolved or open, external evidence limitations are explicit, and the final v1.7 evidence supplement does not change approved scope.
 
 ---

@@ -36,7 +36,7 @@ Tasks break the Plan into small steps you can build and check one at a time.
 | T15 | Build Inspection Detail | P1 | R11, R12 | T8, T12, T14 | R11 acceptance test passes, and following an R12 originating-inspection link from Asset Detail opens the matching read-only Inspection Detail; no UI action edits or deletes submitted answers | Blocked (Q6) |
 | T16 | Build Deficiency Detail and Resolution | P1 | R12, R14–R16, R18, R26–R27 | T14, T15 | R14–R16 acceptance tests pass: blank or whitespace-only notes show validation errors and leave the deficiency Open; successful saves preserve history and show the resolved ID, updated readiness, and remaining critical issues; failed saves retain the note and leave the deficiency Open | Blocked (Q3) |
 | T17 | Apply keyboard, focus, and text-based status behavior | P1 | R26, R27 | T5–T16 | R26–R27 acceptance tests pass: P1 controls are keyboard operable and readiness, validation, and retrieval errors remain understandable without color | Not started |
-| T18 | Test the complete P1 journey | P1 | R1–R18, R26–R28 | T4, T5–T17 | A fresh fixture run covers registration, PMCS, deficiency reporting and resolution, readiness recalculation, save failure and retry, and the R28 notice on registration, detail, and PMCS screens | In progress |
+| T18 | Test the complete P1 journey | P1 | R1–R18, R26–R28 | T4, T5–T17 | A fresh fixture run covers registration, PMCS, deficiency reporting and resolution, readiness recalculation, save failure and retry, and the R28 notice on registration, detail, and PMCS screens | Done |
 | T19 | Build Asset History | P2 | R19, R20 | T15 | R19–R20 acceptance tests pass with newest-first events and retrieval-failure retry | Not started |
 | T20 | Build Asset Search and readiness filters | P2 | R21–R23 | T14 | R21–R23 acceptance tests pass for combined filters, no matches, and retrieval-failure retry | Not started |
 | T21 | Test the 100-asset P2 performance fixture | P2 | R29 | T5 | R29 acceptance test passes across five warmed-up measurements of no more than 3 seconds each | Not started |
@@ -100,7 +100,7 @@ Tasks break the Plan into small steps you can build and check one at a time.
 
 - **Live URL:** [FieldWorks on GitHub Pages](https://quinnclayburn.github.io/Fall26SysDesignTeam6/#/assets). App version: commit `cf03a11` (`Build final FieldWorks P1 app`).
 - **Simulated:** R1–R18 and R26–R28 use fictional fixture data and browser `fieldworks:v1:dataset` storage. Login and role permissions are omitted; save/load failures are controlled browser test conditions.
-- **T18 person-run (2026-12-15):** Quinn tested fresh Incognito fixture asset V-T18-01. Registration, detail, and PMCS showed the R28 notice. C1 Critical Fail and C2 Noncritical Fail were saved with C3 Pass; forced save failure retained the form and left counts unchanged (3 assets, 0 inspections/results/deficiencies), then retry saved the inspection and both deficiencies. Resolving the Critical issue changed readiness to Attention required; resolving the Noncritical issue changed it to Ready with no Open deficiencies. Teammate review is pending; see [T18 person-run evidence](./evidence/T18/person-acceptance.md).
+- **T18 person-run (2026-12-15):** Quinn tested fresh Incognito fixture asset V-T18-01. Registration, detail, and PMCS showed the R28 notice. C1 Critical Fail and C2 Noncritical Fail were saved with C3 Pass; forced save failure retained the form and left counts unchanged (3 assets, 0 inspections/results/deficiencies), then retry saved the inspection and both deficiencies. Resolving the Critical issue changed readiness to Attention required; resolving the Noncritical issue changed it to Ready with no Open deficiencies. Mustafa completed the independent team review; see [T18 person-run evidence](./evidence/T18/person-acceptance.md).
 - **Not built:** P2 tasks T19–T21 and P3 task T22.
 
 ---
@@ -110,6 +110,7 @@ Tasks break the Plan into small steps you can build and check one at a time.
 | Version | Date | Change |
 |---|---|---|
 | v9 | 2026-12-15 | Recorded the fresh-fixture T18 person-run against app commit `cf03a11`; updated the live URL and marked T18 In progress pending teammate review. |
+| v10 | 2026-12-16 | Mustafa completed the independent T18 review, and T18 was marked Done. |
 | v8 | 2026-12-06 | Recorded December 6 browser-rerun evidence for the Week 6 gaps and completed validation Build Notes. External P1 acceptance remains pending. |
 | v7 | 2026-12-03 | Clarified the shared prototype-notice component and per-screen dependencies; added the T8 Critical-readiness check and assigned full inspection-link click-through verification to T15; made T14 readiness outcomes explicit; aligned R13/R28 cross-checks and reconciled gap-log fixes with the approved specification decisions. |
 | v6 | 2026-11-19 | Moved the prototype notice to T4 and placed it in build order after the PMCS screen. Reorganized the task list into sequential P1, P2, and P3 numbering. Retained explicit resolution, storage-failure, and readiness checks. |
@@ -123,6 +124,6 @@ Tasks break the Plan into small steps you can build and check one at a time.
 
 ## SVC Self-Check
 
-- [ ] **Simple** — each task is one verb-led action with a one-sentence, screen- or browser-console-based Done when check.
-- [ ] **Valuable** — every task traces to a requirement or ADR.
-- [ ] **Complete** — every P1 requirement has a task; P1 tasks come first in build order; the cross-check has no empty cells; the team approves the draft before the Week 6 build; gaps receive fixes or documented reasons; Build Notes are completed by the end of Week 8.
+- [x] **Simple** — each task is one verb-led action with a one-sentence, screen- or browser-console-based Done when check.
+- [x] **Valuable** — every task traces to a requirement or ADR.
+- [x] **Complete** — every P1 requirement has a task; P1 tasks come first in build order; the cross-check has no empty cells; the team approved the baseline before the Week 6 build; gaps receive fixes or documented reasons; Build Notes are completed for the Week 8 build and T18 person-run evidence.
