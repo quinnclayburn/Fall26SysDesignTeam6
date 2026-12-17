@@ -4,12 +4,12 @@
 >
 > **Version:** 1.7 FINAL — Week 9 P1 Research Evidence · **Finalized:** December 16, 2026
 >
-> **Team approval recorded:** Q1–Q4 and Q6 on December 2, 2026; Q7 and the aligned Plan, Data & API Design, and Tasks revisions on December 3, 2026 (no scope expansion)
+> **Team approval recorded:** Q1–Q4 and Q6 on December 2, 2026; Q7 and the aligned Plan, Data & API Design, and Tasks revisions on December 3, 2026; corrected v1.7 evidence supplement approved by the team (no scope expansion)
 >
 > **Approvers:** William Byers (Product Owner); Mustafa Almajmaie (Architecture Lead); Quinn Clayburn (Delivery Lead)
 >
 
-This specification defines what FieldWorks should do. Version 1.6 records the team's December 2 approval of the Q1–Q4 and Q6 prototype decisions and December 3 approval of Q7 and the aligned Plan, Data & API Design, and Tasks revisions for the current P1 journey with no scope expansion, plus the December 6 browser-rerun evidence. The v1.7 evidence supplement records one external participant's self-reported prototype experience and T18 completion. It does not change the approved scope, requirements, acceptance tests, or prior approvals. Q5 and external acceptance remain open; review and approval of this supplement are pending.
+This specification defines what FieldWorks should do. Version 1.6 records the team's December 2 approval of the Q1–Q4 and Q6 prototype decisions and December 3 approval of Q7 and the aligned Plan, Data & API Design, and Tasks revisions for the current P1 journey with no scope expansion, plus the December 6 browser-rerun evidence. The team approved the corrected v1.7 evidence supplement, which records one external participant's self-reported prototype experience and T18 completion. It does not change the approved scope, requirements, acceptance tests, or prior approvals. Q5 and external acceptance remain open.
 
 ---
 
