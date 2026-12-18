@@ -41,7 +41,7 @@ This is the one file the instructor checks each week. Each entry should be brief
 - **Open questions:** Q5 research evidence remains open.
 - **AI use:** Copilot assisted with merge review and a limited browser smoke check; no task status or approval was changed.
 - **Change request:** None. No scope expansion or deployment; contingency integration awaits team agreement.
-- **Instructor response:** ___
+- **Instructor response:** Approved.
 
 ---
 
